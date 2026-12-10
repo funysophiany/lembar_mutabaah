@@ -4,1120 +4,134 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lembar Mutaba'ah Anak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #ff7b54;
-      --primary-dark: #e6613b;
-      --secondary: #4ecdc4;
-      --accent: #ffd166;
-      --bg: #fff9f2;
-      --card: #ffffff;
-      --text: #2d3142;
+      --bg-grad-1: #fff6eb;
+      --bg-grad-2: #e0f7fa;
+      --primary: #ff6b6b;
+      --primary-shadow: #d94e4e;
+      --teal: #2ec4b6;
+      --teal-shadow: #1e968b;
+      --yellow: #ffbe0b;
+      --yellow-shadow: #d49b00;
+      --purple: #8338ec;
+      --blue: #3a86ff;
+      --green: #06d6a0;
+      --green-shadow: #04a67c;
+      --text: #2b2d42;
       --muted: #6c757d;
-      --success: #06d6a0;
-      --border: #e9ecef;
     }
 
     * {
       box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
     }
 
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-grad-1) 0%, #fff 50%, var(--bg-grad-2) 100%);
       color: var(--text);
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px;
     }
 
-    /* Setup Screen */
+    /* ================= SETUP SCREEN ================= */
     #setup-screen {
-      max-width: 480px;
-      margin: 32px auto;
-      background: var(--card);
-      padding: 28px 24px;
+      max-width: 500px;
+      margin: 28px auto;
+      background: #ffffff;
+      padding: 30px 26px;
+      border-radius: 32px;
+      box-shadow: 0 14px 0 #ffd166, 0 20px 40px rgba(0, 0, 0, 0.08);
+      border: 4px solid #ffbe0b;
+    }
+
+    .setup-badge {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, #ffbe0b, #ff6b6b);
       border-radius: 24px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
-      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      box-shadow: 0 6px 0 #d94e4e;
     }
 
     #setup-screen h1 {
-      margin: 0 0 8px;
-      font-size: 1.5rem;
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 900;
       text-align: center;
       color: var(--primary);
     }
 
     #setup-screen p {
-      margin: 0 0 20px;
+      margin: 0 0 22px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-weight: 700;
+      font-size: 0.95rem;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 15px;
     }
 
     .form-group label {
       display: block;
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-weight: 800;
+      font-size: 0.92rem;
       margin-bottom: 6px;
+      color: var(--text);
     }
 
     .form-group input {
       width: 100%;
-      padding: 10px 14px;
-      border: 2px solid var(--border);
-      border-radius: 12px;
+      padding: 12px 16px;
+      border: 3px solid #e2e8f0;
+      border-radius: 16px;
       font-size: 1rem;
+      font-weight: 700;
       outline: none;
-      transition: border-color 0.2s;
+      transition: all 0.2s;
+      background: #f8fafc;
     }
 
     .form-group input:focus {
-      border-color: var(--primary);
+      border-color: var(--teal);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(46, 196, 182, 0.15);
     }
 
     .mascot-picker {
-      display: flex;
-      gap: 10px;
-      justify-content: space-between;
-      margin-top: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
     }
 
     .mascot-option {
-      flex: 1;
-      padding: 10px 6px;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      background: #fff;
+      padding: 10px 4px;
+      border: 3px solid #e2e8f0;
+      border-radius: 18px;
+      background: #f8fafc;
       cursor: pointer;
       text-align: center;
-      font-size: 1.4rem;
-      transition: all 0.2s;
+      font-size: 1.6rem;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .mascot-option span {
       display: block;
       font-size: 0.72rem;
-      font-weight: 600;
-      margin-top: 4px;
-      color: var(--text);
-    }
-
-    .mascot-option.active {
-      border-color: var(--primary);
-      background: #fff3ee;
-      transform: scale(1.05);
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 10px;
-      box-shadow: 0 4px 12px rgba(255, 123, 84, 0.35);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    /* Header */
-    header {
-      background: linear-gradient(135deg, #ff7b54, #ffb26b);
-      color: #fff;
-      padding: 16px 20px;
-      border-radius: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 6px 18px rgba(255, 123, 84, 0.25);
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .mascot-badge {
-      width: 56px;
-      height: 56px;
-      background: #fff;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-
-    .header-title h2 {
-      margin: 0;
-      font-size: 1.3rem;
-    }
-
-    .header-title p {
-      margin: 2px 0 0;
-      font-size: 0.88rem;
-      opacity: 0.95;
-    }
-
-    .btn-profile {
-      background: rgba(255,255,255,0.22);
-      border: 1.5px solid rgba(255,255,255,0.7);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    /* Tabs */
-    .nav-tabs {
-      display: flex;
-      gap: 10px;
-      margin: 16px 0;
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 12px;
-      border: 2px solid var(--border);
-      background: #fff;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      color: var(--text);
-      transition: all 0.2s;
-    }
-
-    .tab-btn.active {
-      background: var(--secondary);
-      border-color: var(--secondary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
-    }
-
-    /* Controls Bar */
-    .controls-bar {
-      background: #fff;
-      padding: 14px 16px;
-      border-radius: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      border: 2px solid var(--border);
-    }
-
-    .date-selectors {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    select, .day-nav-btn {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      font-weight: 700;
-      font-size: 0.92rem;
-      background: #fff;
-      cursor: pointer;
-    }
-
-    .star-counter {
-      background: #fff8e1;
-      border: 2px solid var(--accent);
-      color: #b7791f;
-      padding: 8px 16px;
-      border-radius: 99px;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    /* Section Headings */
-    .section-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      margin: 20px 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-    }
-
-    /* Checklist Grid */
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
-    }
-
-    .task-card {
-      background: #fff;
-      border: 2.5px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      transition: all 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .task-card.checked {
-      border-color: var(--success);
-      background: #f0fdf9;
-    }
-
-    .task-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .task-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: #f1f3f5;
-      font-weight: 800;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .task-card.checked .task-num {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .task-label {
-      font-weight: 700;
-      font-size: 0.96rem;
-      line-height: 1.3;
-    }
-
-    .shalat-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .shalat-btn {
-      flex: 1;
-      padding: 9px 8px;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      background: #f8f9fa;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .shalat-btn.active-masjid {
-      background: #06d6a0;
-      border-color: #06d6a0;
-      color: #fff;
-    }
-
-    .shalat-btn.active-rumah {
-      background: #118ab2;
-      border-color: #118ab2;
-      color: #fff;
-    }
-
-    .check-toggle-btn {
-      width: 100%;
-      padding: 10px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: #f8f9fa;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .task-card.checked .check-toggle-btn {
-      background: var(--success);
-      border-color: var(--success);
-      color: #fff;
-    }
-
-    /* Parent Recap View */
-    #parent-view {
-      display: none;
-      background: #fff;
-      padding: 20px;
-      border-radius: 18px;
-      border: 2px solid var(--border);
-    }
-
-    .recap-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .action-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      color: #fff;
-    }
-
-    .btn-print { background: #2b2d42; }
-    .btn-sample { background: #4ecdc4; color: #1d3557; }
-    .btn-backup { background: #118ab2; }
-    .btn-restore { background: #f4a261; color: #1d3557; }
-    .btn-reset { background: #ef476f; }
-
-    .report-header {
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .report-header h3 {
-      margin: 0;
-      font-size: 1.1rem;
-      text-transform: uppercase;
-    }
-
-    .report-header p {
-      margin: 2px 0;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .report-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .table-wrapper {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.78rem;
-    }
-
-    th, td {
-      border: 1px solid #333;
-      padding: 3px 4px;
-      text-align: center;
-    }
-
-    th {
-      background: #f1f3f5;
-      font-weight: 700;
-    }
-
-    td.left-align {
-      text-align: left;
-      white-space: nowrap;
-      font-weight: 600;
-    }
-
-    .report-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-top: 12px;
-      font-size: 0.82rem;
-      gap: 16px;
-    }
-
-    .legend-box ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    .signature-box {
-      text-align: center;
-      min-width: 180px;
-    }
-
-    .signature-space {
-      height: 44px;
-    }
-
-    /* Confetti */
-    .confetti-piece {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      top: -10px;
-      z-index: 9999;
-      animation: fall 2.6s linear forwards;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(105vh) rotate(720deg);
-        opacity: 0;
-      }
-    }
-
-    /* Print A4 Landscape Single Page */
-    @media print {
-      @page {
-        size: A4 landscape;
-        margin: 6mm;
-      }
-
-      html, body {
-        width: 297mm;
-        height: 210mm;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #fff !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      .container {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
-      header, .nav-tabs, #child-view, #setup-screen, .no-print {
-        display: none !important;
-      }
-
-      #parent-view {
-        display: block !important;
-        border: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
-      .report-header h3 { font-size: 11pt !important; }
-      .report-header p { font-size: 9pt !important; }
-      .report-meta { font-size: 9pt !important; margin-bottom: 4px !important; }
-
-      table {
-        font-size: 7.5pt !important;
-        page-break-inside: avoid !important;
-      }
-
-      th, td {
-        padding: 1.5px 2px !important;
-        border: 1px solid #222 !important;
-      }
-
-      .report-footer {
-        margin-top: 6px !important;
-        font-size: 8pt !important;
-      }
-
-      .signature-space {
-        height: 32px !important;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- LAYAR AWAL PROFIL CUSTOM -->
-  <div id="setup-screen">
-    <h1>🌟 Lembar Mutaba'ah Anak</h1>
-    <p>Isi data anak terlebih dahulu sebelum memulai</p>
-
-    <div class="form-group">
-      <label>Pilih Maskot Favorit</label>
-      <div class="mascot-picker" id="mascot-picker">
-        <button type="button" class="mascot-option active" data-icon="🌟">🌟<span>Bintang</span></button>
-        <button type="button" class="mascot-option" data-icon="🚀">🚀<span>Roket</span></button>
-        <button type="button" class="mascot-option" data-icon="🌈">🌈<span>Pelangi</span></button>
-        <button type="button" class="mascot-option" data-icon="🦁">🦁<span>Singa</span></button>
-        <button type="button" class="mascot-option" data-icon="🐼">🐼<span>Panda</span></button>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label for="input-name">Nama Anak</label>
-      <input type="text" id="input-name" placeholder="Contoh: Keishila" value="Keishila" />
-    </div>
-
-    <div class="form-group">
-      <label for="input-class">Kelas</label>
-      <input type="text" id="input-class" placeholder="Contoh: B4" value="B4" />
-    </div>
-
-    <div class="form-group">
-      <label for="input-school">Nama Sekolah</label>
-      <input type="text" id="input-school" placeholder="Contoh: TK & Play Group Sabili" value="TK & Play Group Sabili" />
-    </div>
-
-    <div class="form-group">
-      <label for="input-parent">Nama Orang Tua (Tanda Tangan)</label>
-      <input type="text" id="input-parent" placeholder="Contoh: Funny R." value="Funny R." />
-    </div>
-
-    <button type="button" class="btn-primary" id="save-profile-btn">Mulai & Simpan Profil ✨</button>
-  </div>
-
-  <!-- APLIKASI UTAMA -->
-  <div class="container" id="main-app" style="display:none;">
-    <header>
-      <div class="header-left">
-        <div class="mascot-badge" id="display-mascot">🌟</div>
-        <div class="header-title">
-          <h2 id="display-child-title">Mutaba'ah Keishila</h2>
-          <p id="display-school-subtitle">Kelas B4 • TK & Play Group Sabili</p>
-        </div>
-      </div>
-      <button type="button" class="btn-profile" id="edit-profile-btn">⚙️ Profil</button>
-    </header>
-
-    <div class="nav-tabs">
-      <button type="button" class="tab-btn active" id="tab-child">🌟 Mode Anak (Isi Harian)</button>
-      <button type="button" class="tab-btn" id="tab-parent">📋 Rekap Orang Tua (A4)</button>
-    </div>
-
-    <!-- KONTROL TANGGAL & BULAN -->
-    <div class="controls-bar no-print">
-      <div class="date-selectors">
-        <button type="button" class="day-nav-btn" id="prev-day">◀</button>
-        <select id="select-day"></select>
-        <button type="button" class="day-nav-btn" id="next-day">▶</button>
-        <select id="select-month"></select>
-        <select id="select-year"></select>
-      </div>
-      <div class="star-counter" id="star-counter">⭐ 0 / 14 Bintang Hari Ini</div>
-    </div>
-
-    <!-- MODE ANAK: CHECKLIST INTERAKTIF -->
-    <div id="child-view">
-      <div class="section-title">🕌 Shalat 5 Waktu (Pilih Di Masjid atau Di Rumah)</div>
-      <div class="checklist-grid" id="shalat-grid"></div>
-
-      <div class="section-title">🌈 Kebiasaan Baik Harian</div>
-      <div class="checklist-grid" id="daily-grid"></div>
-
-      <div class="section-title">⚽ Kegiatan Pekanan</div>
-      <div class="checklist-grid" id="weekly-grid"></div>
-    </div>
-
-    <!-- MODE ORANG TUA: REKAP BULANAN -->
-    <div id="parent-view">
-      <div class="recap-actions no-print">
-        <button type="button" class="action-btn btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF (A4 Landscape)</button>
-        <button type="button" class="action-btn btn-sample" id="fill-sample-btn">✨ Isi Contoh Data</button>
-        <button type="button" class="action-btn btn-backup" id="backup-btn">💾 Backup JSON</button>
-        <button type="button" class="action-btn btn-restore" id="restore-btn">📂 Restore JSON</button>
-        <input type="file" id="restore-file" accept=".json" style="display:none;" />
-        <button type="button" class="action-btn btn-reset" id="reset-month-btn">🗑️ Reset Bulan Ini</button>
-      </div>
-
-      <div class="report-header">
-        <h3>LEMBAR MUTABA'AH</h3>
-        <p id="report-school">TK & PLAY GROUP SABILI</p>
-        <p>YUK LAKUKAN KEBIASAAN BAIK</p>
-      </div>
-
-      <div class="report-meta">
-        <div>NAMA: <span id="report-name">KEISHILA</span></div>
-        <div>KELAS: <span id="report-class">B4</span></div>
-        <div>BULAN: <span id="report-period">DESEMBER 2026</span></div>
-      </div>
-
-      <div class="table-wrapper">
-        <table id="recap-table"></table>
-      </div>
-
-      <div class="report-footer">
-        <div class="legend-box">
-          <ul>
-            <li>Diisi dengan membubuhkan tanda ceklis (✓).</li>
-            <li>Untuk kegiatan Shalat, ceklis di masjid jika shalat di masjid dan ceklis di rumah jika shalat di rumah.</li>
-          </ul>
-        </div>
-        <div class="signature-box">
-          <div>Mengetahui,<br>Orangtua</div>
-          <div class="signature-space"></div>
-          <div>(<strong id="report-parent">Funny R.</strong>)</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const SHALAT_ITEMS = [
-      { id: 1, name: "Shalat Subuh" },
-      { id: 2, name: "Shalat Dzuhur" },
-      { id: 3, name: "Shalat Ashar" },
-      { id: 4, name: "Shalat Maghrib" },
-      { id: 5, name: "Shalat Isya'" }
-    ];
-
-    const DAILY_ITEMS = [
-      { id: 6, name: "Muroja'ah hafalan sebelum maghrib", icon: "📖" },
-      { id: 7, name: "Mandi 2x sehari", icon: "🚿" },
-      { id: 8, name: "Menggosok gigi sebelum tidur", icon: "🪥" },
-      { id: 9, name: "Mencuci tangan sebelum & sesudah makan", icon: "🧼" },
-      { id: 10, name: "Membantu orangtua", icon: "🤝" },
-      { id: 11, name: "Tidak bermain hp/bermain hp maksimal 1 jam", icon: "📵" },
-      { id: 12, name: "Tidur malam maksimal jam 21.00 wib", icon: "😴" },
-      { id: 13, name: "Merapikan tempat tidur", icon: "🛏️" },
-      { id: 14, name: "Sarapan Pagi", icon: "🥣" }
-    ];
-
-    const WEEKLY_ITEMS = [
-      { id: 15, name: "Berolahraga", icon: "🏃" },
-      { id: 16, name: "Bermasyarakat", icon: "🏘️" }
-    ];
-
-    const MONTHS = [
-      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-    ];
-
-    let profile = {
-      name: "Keishila",
-      className: "B4",
-      school: "TK & Play Group Sabili",
-      parent: "Funny R.",
-      mascot: "🌟"
-    };
-
-    let currentDay = new Date().getDate();
-    let currentMonth = new Date().getMonth();
-    let currentYear = new Date().getFullYear();
-
-    // Audio Chime
-    function playChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.16);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.25);
-      } catch (e) {}
-    }
-
-    function launchConfetti() {
-      const colors = ["#ff7b54", "#4ecdc4", "#ffd166", "#06d6a0", "#ef476f"];
-      for (let i = 0; i < 36; i++) {
-        const piece = document.createElement("div");
-        piece.className = "confetti-piece";
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.animationDuration = (1.8 + Math.random() * 1.4) + "s";
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 3200);
-      }
-    }
-
-    function getStorageKey() {
-      return `mutabaah_data_${currentYear}_${currentMonth}`;
-    }
-
-    function loadMonthData() {
-      const raw = localStorage.getItem(getStorageKey());
-      return raw ? JSON.parse(raw) : {};
-    }
-
-    function saveMonthData(data) {
-      localStorage.setItem(getStorageKey(), JSON.stringify(data));
-    }
-
-    function initSelectors() {
-      const daySel = document.getElementById("select-day");
-      const monthSel = document.getElementById("select-month");
-      const yearSel = document.getElementById("select-year");
-
-      daySel.innerHTML = "";
-      for (let d = 1; d <= 31; d++) {
-        const opt = document.createElement("option");
-        opt.value = d;
-        opt.textContent = `Tanggal ${d}`;
-        if (d === currentDay) opt.selected = true;
-        daySel.appendChild(opt);
-      }
-
-      monthSel.innerHTML = "";
-      MONTHS.forEach((m, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = m;
-        if (idx === currentMonth) opt.selected = true;
-        monthSel.appendChild(opt);
-      });
-
-      yearSel.innerHTML = "";
-      for (let y = 2025; y <= 2028; y++) {
-        const opt = document.createElement("option");
-        opt.value = y;
-        opt.textContent = y;
-        if (y === currentYear) opt.selected = true;
-        yearSel.appendChild(opt);
-      }
-
-      daySel.addEventListener("change", (e) => {
-        currentDay = parseInt(e.target.value, 10);
-        renderChecklist();
-      });
-      monthSel.addEventListener("change", (e) => {
-        currentMonth = parseInt(e.target.value, 10);
-        renderChecklist();
-        renderRecapTable();
-      });
-      yearSel.addEventListener("change", (e) => {
-        currentYear = parseInt(e.target.value, 10);
-        renderChecklist();
-        renderRecapTable();
-      });
-
-      document.getElementById("prev-day").addEventListener("click", () => {
-        currentDay = currentDay > 1 ? currentDay - 1 : 31;
-        daySel.value = currentDay;
-        renderChecklist();
-      });
-
-      document.getElementById("next-day").addEventListener("click", () => {
-        currentDay = currentDay < 31 ? currentDay + 1 : 1;
-        daySel.value = currentDay;
-        renderChecklist();
-      });
-    }
-
-    function renderChecklist() {
-      const data = loadMonthData();
-      const dayData = data[currentDay] || {};
-
-      // Render Shalat
-      const shalatGrid = document.getElementById("shalat-grid");
-      shalatGrid.innerHTML = "";
-      SHALAT_ITEMS.forEach((item) => {
-        const val = dayData[item.id] || null; // 'masjid' | 'rumah' | null
-        const card = document.createElement("div");
-        card.className = "task-card" + (val ? " checked" : "");
-        card.innerHTML = `
-          <div class="task-header">
-            <div class="task-num">${item.id}</div>
-            <div class="task-label">${item.name}</div>
-          </div>
-          <div class="shalat-actions">
-            <button type="button" class="shalat-btn ${val === 'masjid' ? 'active-masjid' : ''}" data-id="${item.id}" data-loc="masjid">🕌 Di Masjid</button>
-            <button type="button" class="shalat-btn ${val === 'rumah' ? 'active-rumah' : ''}" data-id="${item.id}" data-loc="rumah">🏠 Di Rumah</button>
-          </div>
-        `;
-        shalatGrid.appendChild(card);
-      });
-
-      shalatGrid.querySelectorAll(".shalat-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.id;
-          const loc = btn.dataset.loc;
-          const latest = loadMonthData();
-          if (!latest[currentDay]) latest[currentDay] = {};
-          const wasChecked = Boolean(latest[currentDay][id]);
-          latest[currentDay][id] = latest[currentDay][id] === loc ? null : loc;
-          saveMonthData(latest);
-          if (latest[currentDay][id] && !wasChecked) playChime();
-          renderChecklist();
-          checkDailyCelebration();
-        });
-      });
-
-      // Render Daily
-      const dailyGrid = document.getElementById("daily-grid");
-      dailyGrid.innerHTML = "";
-      DAILY_ITEMS.forEach((item) => {
-        const checked = Boolean(dayData[item.id]);
-        const card = document.createElement("div");
-        card.className = "task-card" + (checked ? " checked" : "");
-        card.innerHTML = `
-          <div class="task-header">
-            <div class="task-num">${item.id}</div>
-            <div class="task-label">${item.icon} ${item.name}</div>
-          </div>
-          <button type="button" class="check-toggle-btn" data-id="${item.id}">
-            ${checked ? "✅ Sudah Dilakukan!" : "⬜ Tandai Selesai"}
-          </button>
-        `;
-        dailyGrid.appendChild(card);
-      });
-
-      // Render Weekly
-      const weeklyGrid = document.getElementById("weekly-grid");
-      weeklyGrid.innerHTML = "";
-      WEEKLY_ITEMS.forEach((item) => {
-        const checked = Boolean(dayData[item.id]);
-        const card = document.createElement("div");
-        card.className = "task-card" + (checked ? " checked" : "");
-        card.innerHTML = `
-          <div class="task-header">
-            <div class="task-num">${item.id}</div>
-            <div class="task-label">${item.icon} ${item.name}</div>
-          </div>
-          <button type="button" class="check-toggle-btn" data-id="${item.id}">
-            ${checked ? "✅ Sudah Dilakukan!" : "⬜ Tandai Selesai"}
-          </button>
-        `;
-        weeklyGrid.appendChild(card);
-      });
-
-      document.querySelectorAll(".check-toggle-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.id;
-          const latest = loadMonthData();
-          if (!latest[currentDay]) latest[currentDay] = {};
-          latest[currentDay][id] = !latest[currentDay][id];
-          saveMonthData(latest);
-          if (latest[currentDay][id]) playChime();
-          renderChecklist();
-          checkDailyCelebration();
-        });
-      });
-
-      updateStarCounter();
-    }
-
-    function countDailyStars(dayData) {
-      let stars = 0;
-      for (let i = 1; i <= 14; i++) {
-        if (dayData && dayData[i]) stars++;
-      }
-      return stars;
-    }
-
-    function updateStarCounter() {
-      const data = loadMonthData();
-      const stars = countDailyStars(data[currentDay]);
-      document.getElementById("star-counter").textContent = `⭐ ${stars} / 14 Bintang Hari Ini`;
-    }
-
-    function checkDailyCelebration() {
-      const data = loadMonthData();
-      if (countDailyStars(data[currentDay]) === 14) {
-        launchConfetti();
-      }
-    }
-
-    function renderRecapTable() {
-      const data = loadMonthData();
-      document.getElementById("report-name").textContent = profile.name.toUpperCase();
-      document.getElementById("report-class").textContent = profile.className.toUpperCase();
-      document.getElementById("report-school").textContent = profile.school.toUpperCase();
-      document.getElementById("report-parent").textContent = profile.parent;
-      document.getElementById("report-period").textContent = `${MONTHS[currentMonth].toUpperCase()} ${currentYear}`;
-
-      const table = document.getElementById("recap-table");
-      let html = `<thead><tr><th rowspan="2">NO</th><th rowspan="2">KEGIATAN</th><th rowspan="2">KET</th><th colspan="31">TANGGAL</th></tr><tr>`;
-      for (let d = 1; d <= 31; d++) html += `<th>${d}</th>`;
-      html += `</tr></thead><tbody>`;
-
-      // Shalat 1-5 (2 baris per shalat)
-      SHALAT_ITEMS.forEach((s) => {
-        html += `<tr><td rowspan="2">${s.id}</td><td rowspan="2" class="left-align">${s.name}</td><td class="left-align">Di Masjid</td>`;
-        for (let d = 1; d <= 31; d++) {
-          html += `<td>${data[d]?.[s.id] === 'masjid' ? '✓' : ''}</td>`;
-        }
-        html += `</tr><tr><td class="left-align">Di Rumah</td>`;
-        for (let d = 1; d <= 31; d++) {
-          html += `<td>${data[d]?.[s.id] === 'rumah' ? '✓' : ''}</td>`;
-        }
-        html += `</tr>`;
-      });
-
-      // Daily 6-14
-      DAILY_ITEMS.forEach((item) => {
-        html += `<tr><td>${item.id}</td><td colspan="2" class="left-align">${item.name}</td>`;
-        for (let d = 1; d <= 31; d++) {
-          html += `<td>${data[d]?.[item.id] ? '✓' : ''}</td>`;
-        }
-        html += `</tr>`;
-      });
-
-      // Weekly Header & 15-16
-      html += `<tr><th colspan="34" style="text-align:left; background:#e9ecef;">PEKANAN</th></tr>`;
-      WEEKLY_ITEMS.forEach((item) => {
-        html += `<tr><td>${item.id}</td><td colspan="2" class="left-align">${item.name}</td>`;
-        for (let d = 1; d <= 31; d++) {
-          html += `<td>${data[d]?.[item.id] ? '✓' : ''}</td>`;
-        }
-        html += `</tr>`;
-      });
-
-      html += `</tbody>`;
-      table.innerHTML = html;
-    }
-
-    function applyProfileToUI() {
-      document.getElementById("display-mascot").textContent = profile.mascot;
-      document.getElementById("display-child-title").textContent = `Mutaba'ah ${profile.name}`;
-      document.getElementById("display-school-subtitle").textContent = `Kelas ${profile.className} • ${profile.school}`;
-      renderRecapTable();
-    }
-
-    // Setup Screen Logic
-    document.querySelectorAll(".mascot-option").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mascot-option").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        profile.mascot = btn.dataset.icon;
-      });
-    });
-
-    document.getElementById("save-profile-btn").addEventListener("click", () => {
-      profile.name = document.getElementById("input-name").value.trim() || "Keishila";
-      profile.className = document.getElementById("input-class").value.trim() || "B4";
-      profile.school = document.getElementById("input-school").value.trim() || "TK & Play Group Sabili";
-      profile.parent = document.getElementById("input-parent").value.trim() || "Orang Tua";
-
-      localStorage.setItem("mutabaah_profile", JSON.stringify(profile));
-      document.getElementById("setup-screen").style.display = "none";
-      document.getElementById("main-app").style.display = "block";
-      applyProfileToUI();
-      renderChecklist();
-    });
-
-    document.getElementById("edit-profile-btn").addEventListener("click", () => {
-      document.getElementById("input-name").value = profile.name;
-      document.getElementById("input-class").value = profile.className;
-      document.getElementById("input-school").value = profile.school;
-      document.getElementById("input-parent").value = profile.parent;
-      document.getElementById("main-app").style.display = "none";
-      document.getElementById("setup-screen").style.display = "block";
-    });
-
-    // Tab Switching
-    document.getElementById("tab-child").addEventListener("click", () => {
-      document.getElementById("tab-child").classList.add("active");
-      document.getElementById("tab-parent").classList.remove("active");
-      document.getElementById("child-view").style.display = "block";
-      document.getElementById("parent-view").style.display = "none";
-    });
-
-    document.getElementById("tab-parent").addEventListener("click", () => {
-      document.getElementById("tab-parent").classList.add("active");
-      document.getElementById("tab-child").classList.remove("active");
-      document.getElementById("child-view").style.display = "none";
-      document.getElementById("parent-view").style.display = "block";
-      renderRecapTable();
-    });
-
-    // Parent Actions
-    document.getElementById("fill-sample-btn").addEventListener("click", () => {
-      const sample = {};
-      for (let d = 1; d <= 15; d++) {
-        sample[d] = {
-          1: d % 2 === 0 ? "masjid" : "rumah",
-          2: "rumah",
-          3: "rumah",
-          4: "masjid",
-          5: "rumah",
-          6: true, 7: true, 8: true, 9: true, 10: true,
-          11: true, 12: true, 13: true, 14: true,
-          15: d % 7 === 0,
-          16: d % 7 === 0
-        };
-      }
-      saveMonthData(sample);
-      renderChecklist();
-      renderRecapTable();
-    });
-
-    document.getElementById("reset-month-btn").addEventListener("click", () => {
-      if (confirm("Hapus semua data centang untuk bulan ini?")) {
-        saveMonthData({});
-        renderChecklist();
-        renderRecapTable();
-      }
-    });
-
-    document.getElementById("backup-btn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify({ profile, data: loadMonthData() }, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `mutabaah-${profile.name.toLowerCase()}-${MONTHS[currentMonth]}-${currentYear}.json`;
-      a.click();
-    });
-
-    document.getElementById("restore-btn").addEventListener("click", () => {
-      document.getElementById("restore-file").click();
-    });
-
-    document.getElementById("restore-file").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed.data) saveMonthData(parsed.data);
-          renderChecklist();
-          renderRecapTable();
-          alert("Data berhasil dipulihkan!");
-        } catch (err) {
-          alert("File JSON tidak valid.");
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    // Init on Load
-    window.addEventListener("DOMContentLoaded", () => {
-      initSelectors();
-      const savedProfile = localStorage.getItem("mutabaah_profile");
-      if (savedProfile) {
-        profile = JSON.parse(savedProfile);
-        document.getElementById("setup-screen").style.display = "none";
-        document.getElementById("main-app").style.display = "block";
-        applyProfileToUI();
-      }
-      renderChecklist();
-      renderRecapTable();
-    });
-  </script>
-</body>
-</html>
+      font-weight:

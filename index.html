@@ -30,7 +30,7 @@
         .bouncy-card {
             transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.25s ease;
         }
-        .bouncy-card:active {
+        .bouncy-card:not(.locked-card):active {
             transform: scale(0.97);
         }
 
@@ -58,18 +58,22 @@
         @media print {
             @page {
                 size: A4 landscape;
-                margin: 8mm;
+                margin: 7mm;
             }
-            body {
+            html, body {
+                width: 297mm;
+                height: 210mm;
                 background: #ffffff !important;
                 background-image: none !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
             .no-print {
                 display: none !important;
             }
-            #view-kid, #setup-screen, #toast-banner, #reset-modal {
+            #view-kid, #setup-screen, #toast-banner, #reset-modal, nav {
                 display: none !important;
             }
             #view-parent {
@@ -87,7 +91,11 @@
                 overflow: visible !important;
             }
             table {
-                font-size: 9px !important;
+                font-size: 8.5px !important;
+                page-break-inside: avoid !important;
+            }
+            th, td {
+                padding: 1.5px 2px !important;
             }
         }
     </style>
@@ -106,7 +114,7 @@
     <div id="setup-screen" class="fixed inset-0 z-50 hidden bg-amber-50/95 backdrop-blur-md overflow-y-auto flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-sky-300 space-y-5 relative my-auto">
             <div class="text-center space-y-2">
-                <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-3xl shadow-md border-4 border-white mx-auto animate-float">
+                <div id="setup-mascot-preview" class="w-16 h-16 rounded-3xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-3xl shadow-md border-4 border-white mx-auto animate-float">
                     🌟
                 </div>
                 <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full border border-amber-300">
@@ -119,6 +127,27 @@
             </div>
 
             <form id="profile-form" onsubmit="saveProfileForm(event)" class="space-y-3.5">
+                <div>
+                    <label class="block font-display font-bold text-sm text-slate-700 mb-1.5">Pilih Maskot Favorit</label>
+                    <div id="mascot-selector" class="grid grid-cols-5 gap-2">
+                        <button type="button" data-mascot="🌟" onclick="selectMascot('🌟')" class="mascot-btn py-2 rounded-2xl border-2 border-sky-500 bg-sky-50 text-2xl flex flex-col items-center transition">
+                            <span>🌟</span><span class="text-[10px] font-extrabold text-slate-600">Bintang</span>
+                        </button>
+                        <button type="button" data-mascot="🚀" onclick="selectMascot('🚀')" class="mascot-btn py-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-2xl flex flex-col items-center transition">
+                            <span>🚀</span><span class="text-[10px] font-extrabold text-slate-600">Roket</span>
+                        </button>
+                        <button type="button" data-mascot="🌈" onclick="selectMascot('🌈')" class="mascot-btn py-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-2xl flex flex-col items-center transition">
+                            <span>🌈</span><span class="text-[10px] font-extrabold text-slate-600">Pelangi</span>
+                        </button>
+                        <button type="button" data-mascot="🦁" onclick="selectMascot('🦁')" class="mascot-btn py-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-2xl flex flex-col items-center transition">
+                            <span>🦁</span><span class="text-[10px] font-extrabold text-slate-600">Singa</span>
+                        </button>
+                        <button type="button" data-mascot="🐼" onclick="selectMascot('🐼')" class="mascot-btn py-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-2xl flex flex-col items-center transition">
+                            <span>🐼</span><span class="text-[10px] font-extrabold text-slate-600">Panda</span>
+                        </button>
+                    </div>
+                </div>
+
                 <div>
                     <label for="input-child-name" class="block font-display font-bold text-sm text-slate-700 mb-1">Nama Anak</label>
                     <input type="text" id="input-child-name" required value="Keishila" placeholder="Keishila"
@@ -161,10 +190,10 @@
     <!-- TOP NAVIGATION BAR -->
     <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-sky-200 shadow-sm px-4 py-3 no-print">
         <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <!-- Brand / Child Info -->
+            <!-- Brand / Child Info (Universal Mascot) -->
             <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-2xl shadow-md border-2 border-white animate-float">
-                    👧🏻
+                <div id="nav-mascot-badge" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-2xl shadow-md border-2 border-white animate-float">
+                    🌟
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
@@ -211,37 +240,20 @@
                         <h2 id="hero-greeting" class="font-display font-bold text-2xl sm:text-3xl">Assalamu'alaikum, Keishila! 👋</h2>
                         
                         <div class="flex flex-wrap items-center gap-2 pt-1">
-                            <button onclick="changeDay(-1)" class="w-10 h-10 rounded-2xl bg-white/25 hover:bg-white/35 flex items-center justify-center font-bold text-lg active:scale-90 transition" aria-label="Tanggal sebelumnya">
+                            <button id="btn-prev-day" onclick="changeDay(-1)" class="w-10 h-10 rounded-2xl bg-white/25 hover:bg-white/35 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center font-bold text-lg active:scale-90 transition" aria-label="Tanggal sebelumnya">
                                 ◀
                             </button>
                             <div class="bg-white text-indigo-950 px-3.5 py-2 rounded-2xl font-display font-bold text-sm sm:text-base shadow-sm flex flex-wrap items-center gap-1.5">
                                 <span>📅</span>
                                 <select id="select-day" onchange="selectSpecificDay(this.value)" class="bg-transparent font-display font-bold focus:outline-none cursor-pointer"></select>
-                                <select id="select-month" onchange="selectSpecificMonth(this.value)" class="bg-transparent font-display font-bold focus:outline-none cursor-pointer">
-                                    <option value="Januari">Januari</option>
-                                    <option value="Februari">Februari</option>
-                                    <option value="Maret">Maret</option>
-                                    <option value="April">April</option>
-                                    <option value="Mei">Mei</option>
-                                    <option value="Juni">Juni</option>
-                                    <option value="Juli">Juli</option>
-                                    <option value="Agustus">Agustus</option>
-                                    <option value="September">September</option>
-                                    <option value="Oktober">Oktober</option>
-                                    <option value="November">November</option>
-                                    <option value="Desember">Desember</option>
-                                </select>
-                                <select id="select-year" onchange="selectSpecificYear(this.value)" class="bg-transparent font-display font-bold focus:outline-none cursor-pointer">
-                                    <option value="2025">2025</option>
-                                    <option value="2026">2026</option>
-                                    <option value="2027">2027</option>
-                                    <option value="2028">2028</option>
-                                    <option value="2029">2029</option>
-                                    <option value="2030">2030</option>
-                                </select>
+                                <select id="select-month" onchange="selectSpecificMonth(this.value)" class="bg-transparent font-display font-bold focus:outline-none cursor-pointer"></select>
+                                <select id="select-year" onchange="selectSpecificYear(this.value)" class="bg-transparent font-display font-bold focus:outline-none cursor-pointer"></select>
                             </div>
-                            <button onclick="changeDay(1)" class="w-10 h-10 rounded-2xl bg-white/25 hover:bg-white/35 flex items-center justify-center font-bold text-lg active:scale-90 transition" aria-label="Tanggal berikutnya">
+                            <button id="btn-next-day" onclick="changeDay(1)" class="w-10 h-10 rounded-2xl bg-white/25 hover:bg-white/35 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center font-bold text-lg active:scale-90 transition" aria-label="Tanggal berikutnya">
                                 ▶
+                            </button>
+                            <button onclick="goToToday()" class="px-3 h-10 rounded-2xl bg-amber-300 hover:bg-amber-200 text-indigo-950 font-display font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition">
+                                Hari Ini
                             </button>
                         </div>
                     </div>
@@ -268,6 +280,20 @@
                 </div>
             </div>
         </section>
+
+        <!-- FUTURE DATE LOCK BANNER -->
+        <div id="future-warning-banner" class="hidden bg-amber-100 border-4 border-amber-300 text-amber-950 rounded-3xl p-4 shadow-md flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">🔒</span>
+                <div>
+                    <h4 class="font-display font-bold text-base sm:text-lg">Tanggal Masa Depan Terkunci</h4>
+                    <p class="text-xs sm:text-sm font-bold text-amber-800">Checklist hanya bisa diisi sampai tanggal <b>Hari Ini</b> ya!</p>
+                </div>
+            </div>
+            <button onclick="goToToday()" class="px-4 py-2 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold text-xs sm:text-sm shadow border-2 border-white active:scale-95 transition whitespace-nowrap">
+                📅 Kembali ke Hari Ini
+            </button>
+        </div>
 
         <!-- SECTION 1: 5 KARTU SHALAT WAJIB (Items 1 - 5) -->
         <section class="space-y-3">
@@ -350,10 +376,10 @@
         <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-purple-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
             <div>
                 <h2 class="font-display font-bold text-xl text-purple-950 flex items-center gap-2">
-                    <span>👩‍👧</span> Mode Orang Tua & Laporan Bulanan
+                    <span>📋</span> Mode Orang Tua & Laporan Bulanan
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
-                    Rekap otomatis sesuai format lembar sekolah. Klik kotak sel tabel untuk mengedit langsung.
+                    Rekap otomatis sesuai format lembar sekolah (maksimal pengisian sampai hari ini).
                 </p>
             </div>
 
@@ -372,7 +398,7 @@
                     🗑️ Reset Bulan Ini
                 </button>
                 <button onclick="window.print()" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-semibold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center gap-1.5">
-                    <span>🖨️</span> Cetak / Simpan PDF
+                    <span>🖨️</span> Cetak / Simpan PDF (A4 Landscape)
                 </button>
             </div>
         </div>
@@ -513,12 +539,56 @@
                 childName: 'Keishila',
                 childClass: 'B4',
                 schoolName: 'TK & Play Group Sabili',
-                parentName: 'Funny R.'
+                parentName: 'Funny R.',
+                mascot: '🌟'
             },
             records: {}
         };
 
         const STORAGE_KEY = 'mutabaah_anak_custom_v1';
+
+        // ==========================================
+        // DATE VALIDATION HELPERS (MAX = TODAY)
+        // ==========================================
+        function getDaysInMonth(yearStr, monthName) {
+            const year = parseInt(yearStr, 10);
+            const monthIdx = MONTHS.indexOf(monthName);
+            if (monthIdx < 0) return 31;
+            return new Date(year, monthIdx + 1, 0).getDate();
+        }
+
+        function isFutureDate(yearStr, monthName, day) {
+            const year = parseInt(yearStr, 10);
+            const monthIdx = MONTHS.indexOf(monthName);
+            const candidate = new Date(year, monthIdx, day);
+            candidate.setHours(0, 0, 0, 0);
+
+            const nowZero = new Date();
+            nowZero.setHours(0, 0, 0, 0);
+            return candidate > nowZero;
+        }
+
+        function isFutureMonth(yearStr, monthName) {
+            const year = parseInt(yearStr, 10);
+            const monthIdx = MONTHS.indexOf(monthName);
+            const now = new Date();
+            return year > now.getFullYear() || (year === now.getFullYear() && monthIdx > now.getMonth());
+        }
+
+        function clampSelectedDateToToday() {
+            const now = new Date();
+            if (isFutureMonth(state.selectedYear, state.selectedMonth)) {
+                state.selectedYear = String(now.getFullYear());
+                state.selectedMonth = MONTHS[now.getMonth()];
+            }
+            const maxDays = getDaysInMonth(state.selectedYear, state.selectedMonth);
+            if (state.selectedDay > maxDays) {
+                state.selectedDay = maxDays;
+            }
+            if (isFutureDate(state.selectedYear, state.selectedMonth, state.selectedDay)) {
+                state.selectedDay = now.getDate();
+            }
+        }
 
         function getPraiseMessages() {
             const name = state.profile.childName || 'Anak Hebat';
@@ -554,8 +624,8 @@
                 const now = audioCtx.currentTime;
                 if (isPositive) {
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, now); // C5
-                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.14); // A5
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
                     gain.gain.setValueAtTime(0.22, now);
                     gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
                     osc.start(now);
@@ -569,9 +639,7 @@
                     osc.start(now);
                     osc.stop(now + 0.14);
                 }
-            } catch (e) {
-                // Ignore audio errors
-            }
+            } catch (e) {}
         }
 
         function playFanfareSound() {
@@ -599,9 +667,7 @@
                     osc.start(start);
                     osc.stop(start + 0.35);
                 });
-            } catch (e) {
-                // Ignore audio errors
-            }
+            } catch (e) {}
         }
 
         function toggleSound() {
@@ -651,9 +717,22 @@
             }
         }
 
+        function selectMascot(icon) {
+            state.profile.mascot = icon;
+            document.getElementById('setup-mascot-preview').textContent = icon;
+            document.querySelectorAll('.mascot-btn').forEach(btn => {
+                const active = btn.dataset.mascot === icon;
+                btn.className = active
+                    ? 'mascot-btn py-2 rounded-2xl border-2 border-sky-500 bg-sky-50 text-2xl flex flex-col items-center transition scale-105'
+                    : 'mascot-btn py-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-2xl flex flex-col items-center transition';
+            });
+        }
+
         function applyProfileToUI() {
-            const { childName, childClass, schoolName, parentName } = state.profile;
+            const { childName, childClass, schoolName, parentName, mascot } = state.profile;
+            const icon = mascot || '🌟';
             document.title = `Lembar Mutaba'ah ${childName} - ${schoolName}`;
+            document.getElementById('nav-mascot-badge').textContent = icon;
             document.getElementById('nav-title').textContent = `Mutaba'ah ${childName}`;
             document.getElementById('nav-class-badge').textContent = `Kelas ${childClass}`;
             document.getElementById('nav-school-name').textContent = schoolName;
@@ -675,6 +754,7 @@
             document.getElementById('input-child-class').value = state.profile.childClass;
             document.getElementById('input-school-name').value = state.profile.schoolName;
             document.getElementById('input-parent-name').value = state.profile.parentName;
+            selectMascot(state.profile.mascot || '🌟');
 
             const cancelBtn = document.getElementById('btn-cancel-profile');
             if (allowCancel && state.hasProfileSetup) {
@@ -691,12 +771,16 @@
 
         function saveProfileForm(event) {
             event.preventDefault();
-            const childName = document.getElementById('input-child-name').value.trim() || 'Keishila';
-            const childClass = document.getElementById('input-child-class').value.trim() || 'B4';
+            const childName = document.getElementById('input-child-name').value.trim();
+            const childClass = document.getElementById('input-child-class').value.trim();
+            if (!childName || !childClass) {
+                showPraiseToast('Nama Anak dan Kelas wajib diisi!', '⚠️');
+                return;
+            }
             const schoolName = document.getElementById('input-school-name').value.trim() || 'TK & Play Group Sabili';
             const parentName = document.getElementById('input-parent-name').value.trim() || 'Funny R.';
 
-            state.profile = { childName, childClass, schoolName, parentName };
+            state.profile = { ...state.profile, childName, childClass, schoolName, parentName };
             state.hasProfileSetup = true;
             saveState();
             applyProfileToUI();
@@ -757,6 +841,10 @@
         }
 
         function setShalatStatus(shalatId, location) {
+            if (isFutureDate(state.selectedYear, state.selectedMonth, state.selectedDay)) {
+                showPraiseToast('Tanggal masa depan belum bisa diisi ya!', '🔒');
+                return;
+            }
             const dayObj = getDayRecord();
             const wasFull = countDailyStars(dayObj) === 14;
 
@@ -782,6 +870,10 @@
         }
 
         function toggleHabit(habitId) {
+            if (isFutureDate(state.selectedYear, state.selectedMonth, state.selectedDay)) {
+                showPraiseToast('Tanggal masa depan belum bisa diisi ya!', '🔒');
+                return;
+            }
             const dayObj = getDayRecord();
             const wasFull = countDailyStars(dayObj) === 14;
 
@@ -804,42 +896,99 @@
         }
 
         function populateDateSelectors() {
+            const nowYear = new Date().getFullYear();
+
+            // Year Selector (2025 up to current year)
+            const yearSelect = document.getElementById('select-year');
+            yearSelect.innerHTML = '';
+            for (let y = 2025; y <= nowYear; y++) {
+                const opt = document.createElement('option');
+                opt.value = String(y);
+                opt.textContent = String(y);
+                yearSelect.appendChild(opt);
+            }
+            yearSelect.value = state.selectedYear;
+
+            // Month Selector (Disable future months in current year)
+            const monthSelect = document.getElementById('select-month');
+            monthSelect.innerHTML = '';
+            MONTHS.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                const futureM = isFutureMonth(state.selectedYear, m);
+                opt.textContent = futureM ? `${m} 🔒` : m;
+                opt.disabled = futureM;
+                monthSelect.appendChild(opt);
+            });
+            monthSelect.value = state.selectedMonth;
+
+            // Day Selector (1 .. max days in month, disable future days)
             const daySelect = document.getElementById('select-day');
+            const maxDays = getDaysInMonth(state.selectedYear, state.selectedMonth);
             daySelect.innerHTML = '';
-            for (let d = 1; d <= 31; d++) {
+            for (let d = 1; d <= maxDays; d++) {
                 const opt = document.createElement('option');
                 opt.value = d;
-                opt.textContent = `Tanggal ${d}`;
+                const futureD = isFutureDate(state.selectedYear, state.selectedMonth, d);
+                opt.textContent = futureD ? `Tanggal ${d} 🔒` : `Tanggal ${d}`;
+                opt.disabled = futureD;
                 daySelect.appendChild(opt);
             }
             daySelect.value = state.selectedDay;
-            document.getElementById('select-month').value = state.selectedMonth;
-            document.getElementById('select-year').value = state.selectedYear;
         }
 
         function changeDay(delta) {
-            let next = state.selectedDay + delta;
-            if (next < 1) next = 31;
-            if (next > 31) next = 1;
+            const maxDays = getDaysInMonth(state.selectedYear, state.selectedMonth);
+            const next = state.selectedDay + delta;
+            if (next < 1 || next > maxDays) return;
+            if (isFutureDate(state.selectedYear, state.selectedMonth, next)) {
+                showPraiseToast('Maksimal sampai tanggal hari ini ya!', '🔒');
+                return;
+            }
             state.selectedDay = next;
             document.getElementById('select-day').value = next;
             renderKidView();
         }
 
         function selectSpecificDay(val) {
-            state.selectedDay = parseInt(val, 10);
+            const picked = parseInt(val, 10);
+            if (isFutureDate(state.selectedYear, state.selectedMonth, picked)) {
+                showPraiseToast('Tanggal masa depan belum bisa dipilih!', '🔒');
+                document.getElementById('select-day').value = state.selectedDay;
+                return;
+            }
+            state.selectedDay = picked;
             document.getElementById('select-day').value = state.selectedDay;
             renderKidView();
         }
 
         function selectSpecificMonth(val) {
+            if (isFutureMonth(state.selectedYear, val)) {
+                showPraiseToast('Bulan masa depan belum bisa dipilih!', '🔒');
+                document.getElementById('select-month').value = state.selectedMonth;
+                return;
+            }
             state.selectedMonth = val;
+            clampSelectedDateToToday();
+            populateDateSelectors();
             renderKidView();
             renderParentView();
         }
 
         function selectSpecificYear(val) {
             state.selectedYear = val;
+            clampSelectedDateToToday();
+            populateDateSelectors();
+            renderKidView();
+            renderParentView();
+        }
+
+        function goToToday() {
+            const now = new Date();
+            state.selectedYear = String(now.getFullYear());
+            state.selectedMonth = MONTHS[now.getMonth()];
+            state.selectedDay = now.getDate();
+            populateDateSelectors();
             renderKidView();
             renderParentView();
         }
@@ -871,15 +1020,19 @@
         function renderDayPillsStrip() {
             const strip = document.getElementById('day-pills-strip');
             const periodKey = getPeriodKey();
+            const maxDays = getDaysInMonth(state.selectedYear, state.selectedMonth);
             let html = '';
 
-            for (let d = 1; d <= 31; d++) {
+            for (let d = 1; d <= maxDays; d++) {
                 const isSelected = d === state.selectedDay;
+                const future = isFutureDate(state.selectedYear, state.selectedMonth, d);
                 const stars = countDailyStars(state.records[periodKey]?.[d]);
                 const isFull = stars === 14;
 
                 let btnClass = 'bg-white/20 hover:bg-white/35 text-white border border-white/30';
-                if (isSelected) {
+                if (future) {
+                    btnClass = 'bg-slate-900/20 text-white/45 border border-white/10 cursor-not-allowed';
+                } else if (isSelected) {
                     btnClass = 'bg-amber-300 text-indigo-950 border-2 border-white shadow-md scale-105';
                 } else if (isFull) {
                     btnClass = 'bg-emerald-400 text-emerald-950 border border-white';
@@ -888,9 +1041,9 @@
                 }
 
                 html += `
-                    <button onclick="selectSpecificDay(${d})" class="flex-shrink-0 w-9 h-9 rounded-xl font-display font-bold text-xs flex flex-col items-center justify-center transition ${btnClass}">
+                    <button ${future ? 'disabled' : `onclick="selectSpecificDay(${d})"`} class="flex-shrink-0 w-9 h-9 rounded-xl font-display font-bold text-xs flex flex-col items-center justify-center transition ${btnClass}">
                         <span>${d}</span>
-                        ${isFull ? '<span class="text-[8px] leading-none">⭐</span>' : ''}
+                        ${isFull && !future ? '<span class="text-[8px] leading-none">⭐</span>' : ''}
                     </button>
                 `;
             }
@@ -899,6 +1052,19 @@
 
         function renderKidView() {
             const dayObj = getDayRecord();
+            const isLocked = isFutureDate(state.selectedYear, state.selectedMonth, state.selectedDay);
+            const maxDays = getDaysInMonth(state.selectedYear, state.selectedMonth);
+
+            // Update Navigation Lock Buttons & Warning Banner
+            document.getElementById('btn-prev-day').disabled = state.selectedDay <= 1;
+            document.getElementById('btn-next-day').disabled = state.selectedDay >= maxDays || isFutureDate(state.selectedYear, state.selectedMonth, state.selectedDay + 1);
+            const warningBanner = document.getElementById('future-warning-banner');
+            if (isLocked) {
+                warningBanner.classList.remove('hidden');
+            } else {
+                warningBanner.classList.add('hidden');
+            }
+
             renderDayPillsStrip();
 
             // 1. Render Shalat Cards
@@ -913,7 +1079,7 @@
                 if (isDone) shalatDoneCount++;
 
                 return `
-                    <div class="bouncy-card rounded-3xl p-4 border-4 ${isDone ? 'bg-emerald-50 border-emerald-400 shadow-md' : 'bg-white border-sky-100 shadow-sm'} flex flex-col justify-between gap-3">
+                    <div class="bouncy-card ${isLocked ? 'locked-card opacity-60' : ''} rounded-3xl p-4 border-4 ${isDone ? 'bg-emerald-50 border-emerald-400 shadow-md' : 'bg-white border-sky-100 shadow-sm'} flex flex-col justify-between gap-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-3">
                                 <span class="w-11 h-11 rounded-2xl ${isDone ? 'bg-emerald-500 text-white' : 'bg-sky-100 text-sky-700'} flex items-center justify-center text-2xl shadow-inner">
@@ -928,12 +1094,12 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button onclick="setShalatStatus('${item.id}', 'masjid')"
-                                class="py-2.5 px-2 rounded-2xl font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2 transition ${isMasjid ? 'bg-emerald-500 text-white border-emerald-600 shadow-md' : 'bg-slate-50 hover:bg-emerald-50 text-slate-600 border-slate-200'}">
+                            <button ${isLocked ? 'disabled' : `onclick="setShalatStatus('${item.id}', 'masjid')"`}
+                                class="py-2.5 px-2 rounded-2xl font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2 transition disabled:cursor-not-allowed ${isMasjid ? 'bg-emerald-500 text-white border-emerald-600 shadow-md' : 'bg-slate-50 hover:bg-emerald-50 text-slate-600 border-slate-200'}">
                                 <span>🕌</span> Di Masjid
                             </button>
-                            <button onclick="setShalatStatus('${item.id}', 'rumah')"
-                                class="py-2.5 px-2 rounded-2xl font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2 transition ${isRumah ? 'bg-teal-500 text-white border-teal-600 shadow-md' : 'bg-slate-50 hover:bg-teal-50 text-slate-600 border-slate-200'}">
+                            <button ${isLocked ? 'disabled' : `onclick="setShalatStatus('${item.id}', 'rumah')"`}
+                                class="py-2.5 px-2 rounded-2xl font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border-2 transition disabled:cursor-not-allowed ${isRumah ? 'bg-teal-500 text-white border-teal-600 shadow-md' : 'bg-slate-50 hover:bg-teal-50 text-slate-600 border-slate-200'}">
                                 <span>🏠</span> Di Rumah
                             </button>
                         </div>
@@ -952,8 +1118,8 @@
                 if (isDone) habitsDoneCount++;
 
                 return `
-                    <button onclick="toggleHabit('${item.id}')"
-                        class="bouncy-card text-left w-full rounded-3xl p-4 border-4 ${isDone ? 'bg-amber-50 border-amber-400 shadow-md' : 'bg-white border-slate-100 hover:border-amber-200 shadow-sm'} flex items-center justify-between gap-3">
+                    <button ${isLocked ? 'disabled' : `onclick="toggleHabit('${item.id}')"`}
+                        class="bouncy-card ${isLocked ? 'locked-card opacity-60 cursor-not-allowed' : ''} text-left w-full rounded-3xl p-4 border-4 ${isDone ? 'bg-amber-50 border-amber-400 shadow-md' : 'bg-white border-slate-100 hover:border-amber-200 shadow-sm'} flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3.5">
                             <span class="w-12 h-12 rounded-2xl flex-shrink-0 ${isDone ? 'bg-amber-400 text-white' : 'bg-slate-100 text-slate-700'} flex items-center justify-center text-2xl shadow-inner">
                                 ${item.icon}
@@ -965,7 +1131,7 @@
                         </div>
 
                         <div class="w-11 h-11 rounded-2xl flex-shrink-0 flex items-center justify-center text-xl font-bold border-2 transition ${isDone ? 'bg-emerald-500 border-emerald-600 text-white shadow' : 'bg-slate-50 border-slate-200 text-slate-300'}">
-                            ${isDone ? '✓' : '○'}
+                            ${isLocked ? '🔒' : (isDone ? '✓' : '○')}
                         </div>
                     </button>
                 `;
@@ -979,8 +1145,8 @@
                 const isDone = dayObj[item.id] === true;
 
                 return `
-                    <button onclick="toggleHabit('${item.id}')"
-                        class="bouncy-card text-left w-full rounded-3xl p-4 border-4 ${isDone ? 'bg-purple-600 text-white border-purple-300 shadow-lg' : 'bg-white/95 text-slate-800 border-white hover:border-purple-200 shadow-sm'} flex items-center justify-between gap-3">
+                    <button ${isLocked ? 'disabled' : `onclick="toggleHabit('${item.id}')"`}
+                        class="bouncy-card ${isLocked ? 'locked-card opacity-60 cursor-not-allowed' : ''} text-left w-full rounded-3xl p-4 border-4 ${isDone ? 'bg-purple-600 text-white border-purple-300 shadow-lg' : 'bg-white/95 text-slate-800 border-white hover:border-purple-200 shadow-sm'} flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3.5">
                             <span class="w-12 h-12 rounded-2xl flex-shrink-0 ${isDone ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-700'} flex items-center justify-center text-2xl">
                                 ${item.icon}
@@ -993,7 +1159,7 @@
                         </div>
 
                         <div class="w-11 h-11 rounded-2xl flex-shrink-0 flex items-center justify-center text-xl font-bold border-2 ${isDone ? 'bg-amber-300 border-white text-purple-950 shadow' : 'bg-purple-50 border-purple-200 text-purple-300'}">
-                            ${isDone ? '✓' : '○'}
+                            ${isLocked ? '🔒' : (isDone ? '✓' : '○')}
                         </div>
                     </button>
                 `;
@@ -1009,7 +1175,10 @@
             const captionEl = document.getElementById('progress-caption');
             const celebCard = document.getElementById('celebration-card');
 
-            if (totalDaily === 14) {
+            if (isLocked) {
+                captionEl.textContent = 'Tanggal ini belum tiba 🔒';
+                celebCard.classList.add('hidden');
+            } else if (totalDaily === 14) {
                 captionEl.textContent = 'Sempurna! Semua bintang terkumpul! 🏆';
                 celebCard.classList.remove('hidden');
             } else if (totalDaily >= 7) {
@@ -1025,6 +1194,10 @@
         // 6. RENDER PARENT MONTHLY RECAP TABLE
         // ==========================================
         function toggleCellFromTable(day, itemId, targetValue) {
+            if (isFutureDate(state.selectedYear, state.selectedMonth, day)) {
+                showPraiseToast('Tanggal masa depan belum bisa diisi ya!', '🔒');
+                return;
+            }
             const periodKey = getPeriodKey();
             const dayObj = getDayRecord(periodKey, day);
 
@@ -1095,8 +1268,9 @@
                 rowsHtml += `<td rowspan="2" class="border border-slate-800 px-2 py-1 font-semibold">${s.name}</td>`;
                 rowsHtml += `<td class="border border-slate-800 px-2 py-0.5 text-[11px] bg-emerald-50/60 font-semibold whitespace-nowrap">Di Masjid</td>`;
                 for (let d = 1; d <= 31; d++) {
+                    const future = isFutureDate(state.selectedYear, state.selectedMonth, d);
                     const checked = monthRecords[d]?.[s.id] === 'masjid';
-                    rowsHtml += `<td onclick="toggleCellFromTable(${d}, '${s.id}', 'masjid')" class="border border-slate-800 text-center cursor-pointer hover:bg-emerald-100 font-bold text-emerald-700 select-none">${checked ? '✓' : ''}</td>`;
+                    rowsHtml += `<td ${future ? '' : `onclick="toggleCellFromTable(${d}, '${s.id}', 'masjid')"`} class="border border-slate-800 text-center ${future ? 'bg-slate-100/80 cursor-not-allowed' : 'cursor-pointer hover:bg-emerald-100'} font-bold text-emerald-700 select-none">${checked ? '✓' : ''}</td>`;
                 }
                 rowsHtml += `</tr>`;
 
@@ -1104,8 +1278,9 @@
                 rowsHtml += `<tr>`;
                 rowsHtml += `<td class="border border-slate-800 px-2 py-0.5 text-[11px] bg-teal-50/60 font-semibold whitespace-nowrap">Di Rumah</td>`;
                 for (let d = 1; d <= 31; d++) {
+                    const future = isFutureDate(state.selectedYear, state.selectedMonth, d);
                     const checked = monthRecords[d]?.[s.id] === 'rumah';
-                    rowsHtml += `<td onclick="toggleCellFromTable(${d}, '${s.id}', 'rumah')" class="border border-slate-800 text-center cursor-pointer hover:bg-teal-100 font-bold text-teal-700 select-none">${checked ? '✓' : ''}</td>`;
+                    rowsHtml += `<td ${future ? '' : `onclick="toggleCellFromTable(${d}, '${s.id}', 'rumah')"`} class="border border-slate-800 text-center ${future ? 'bg-slate-100/80 cursor-not-allowed' : 'cursor-pointer hover:bg-teal-100'} font-bold text-teal-700 select-none">${checked ? '✓' : ''}</td>`;
                 }
                 rowsHtml += `</tr>`;
             });
@@ -1116,8 +1291,9 @@
                 rowsHtml += `<td class="border border-slate-800 px-1.5 py-1 text-center font-bold">${h.no}</td>`;
                 rowsHtml += `<td colspan="2" class="border border-slate-800 px-2 py-1 font-semibold">${h.name}</td>`;
                 for (let d = 1; d <= 31; d++) {
+                    const future = isFutureDate(state.selectedYear, state.selectedMonth, d);
                     const checked = monthRecords[d]?.[h.id] === true;
-                    rowsHtml += `<td onclick="toggleCellFromTable(${d}, '${h.id}', true)" class="border border-slate-800 text-center cursor-pointer hover:bg-amber-100 font-bold text-indigo-700 select-none">${checked ? '✓' : ''}</td>`;
+                    rowsHtml += `<td ${future ? '' : `onclick="toggleCellFromTable(${d}, '${h.id}', true)"`} class="border border-slate-800 text-center ${future ? 'bg-slate-100/80 cursor-not-allowed' : 'cursor-pointer hover:bg-amber-100'} font-bold text-indigo-700 select-none">${checked ? '✓' : ''}</td>`;
                 }
                 rowsHtml += `</tr>`;
             });
@@ -1135,8 +1311,9 @@
                 rowsHtml += `<td class="border border-slate-800 px-1.5 py-1 text-center font-bold">${w.no}</td>`;
                 rowsHtml += `<td colspan="2" class="border border-slate-800 px-2 py-1 font-semibold">${w.name}</td>`;
                 for (let d = 1; d <= 31; d++) {
+                    const future = isFutureDate(state.selectedYear, state.selectedMonth, d);
                     const checked = monthRecords[d]?.[w.id] === true;
-                    rowsHtml += `<td onclick="toggleCellFromTable(${d}, '${w.id}', true)" class="border border-slate-800 text-center cursor-pointer hover:bg-purple-100 font-bold text-purple-700 select-none">${checked ? '✓' : ''}</td>`;
+                    rowsHtml += `<td ${future ? '' : `onclick="toggleCellFromTable(${d}, '${w.id}', true)"`} class="border border-slate-800 text-center ${future ? 'bg-slate-100/80 cursor-not-allowed' : 'cursor-pointer hover:bg-purple-100'} font-bold text-purple-700 select-none">${checked ? '✓' : ''}</td>`;
                 }
                 rowsHtml += `</tr>`;
             });
@@ -1203,8 +1380,11 @@
         function fillDemoData() {
             const periodKey = getPeriodKey();
             if (!state.records[periodKey]) state.records[periodKey] = {};
+            const maxDays = getDaysInMonth(state.selectedYear, state.selectedMonth);
+            let filledCount = 0;
 
-            for (let d = 1; d <= 15; d++) {
+            for (let d = 1; d <= maxDays; d++) {
+                if (isFutureDate(state.selectedYear, state.selectedMonth, d)) break;
                 const dayObj = {};
                 SHALAT_ITEMS.forEach((s, idx) => {
                     dayObj[s.id] = (d + idx) % 3 === 0 ? 'masjid' : 'rumah';
@@ -1217,12 +1397,13 @@
                     dayObj['weekly_16'] = true;
                 }
                 state.records[periodKey][d] = dayObj;
+                filledCount++;
             }
 
             saveState();
             renderKidView();
             renderParentView();
-            showPraiseToast('Contoh data 15 hari berhasil diisi!', '✨');
+            showPraiseToast(`Contoh data ${filledCount} hari (s.d. hari ini) diisi!`, '✨');
         }
 
         function openResetModal() {
@@ -1249,6 +1430,7 @@
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
             loadState();
+            clampSelectedDateToToday();
             applyProfileToUI();
             populateDateSelectors();
             renderKidView();
